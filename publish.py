@@ -168,9 +168,19 @@ def main() -> None:
 
     AUDIO.mkdir(parents=True, exist_ok=True)
 
+    # Validate every inbox item before copying audio or writing feed.json,
+    # so a bad file cannot leave a half-updated tree.
+    pending: list[dict] = []
+    seen_ids: set[str] = set()
     for path in incoming_files:
         expected_id = path.stem
         item = validate_item(load_json(path), path.name, expected_id=expected_id)
+        if item["id"] in seen_ids:
+            fail(f"{path.name}: duplicate id {item['id']!r} in the inbox")
+        seen_ids.add(item["id"])
+        pending.append(item)
+
+    for item in pending:
         if item["audio_src"] is not None:
             dest = AUDIO / f"{item['id']}{item['audio_src'].suffix.lower()}"
             shutil.copy2(item["audio_src"], dest)
