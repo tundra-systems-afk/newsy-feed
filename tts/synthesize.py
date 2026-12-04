@@ -2,7 +2,7 @@
 """Synthesize a Newsy briefing script to mono MP3 with Kokoro-82M (CPU).
 
 Pipeline: script -> normalize.py (speakable text + phoneme markers) -> espeak
-phonemes with lexicon overrides -> Kokoro (is_phonemes=True) -> ffmpeg mp3.
+phonemes with lexicon overrides -> Kokoro (is_phonemes=True) -> de-ess, loudnorm to -16 LUFS, 160 kbps mono MP3 at native 24 kHz.
 
 Used by /workspace/newsy-feed/publish.sh when an inbox item has audio_file null.
 Voices alternate between af_heart and bm_george on successive items; the voice used
@@ -40,21 +40,32 @@ OUT_DIR = Path(os.environ.get("NEWSY_TTS_OUT_DIR", "/workspace/newsy-tts/generat
 STATE_PATH = Path(os.environ.get("NEWSY_TTS_STATE", "/workspace/newsy-tts/voice-state.json"))
 VOICE_ROTATION = [v for v in os.environ.get("NEWSY_TTS_ROTATION", "af_heart,bm_george").split(",") if v]
 DEFAULT_VOICE = VOICE_ROTATION[0]
-DEFAULT_SPEED = float(os.environ.get("NEWSY_TTS_SPEED", "0.93"))
-VOICE_SPEED = {"af_heart": 0.93, "bm_george": 0.93}
-MP3_BITRATE = os.environ.get("NEWSY_TTS_BITRATE", "96k")
+DEFAULT_SPEED = float(os.environ.get("NEWSY_TTS_SPEED", "0.98"))
+VOICE_SPEED = {"af_heart": 0.98, "bm_george": 0.98}
+MP3_BITRATE = os.environ.get("NEWSY_TTS_BITRATE", "160k")
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx"
 VOICES_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
 
 # Pacing. Kokoro tops a pause up to these lengths (sentence/clause marks) only where
 # the model's own gap is shorter, so these are floors, not additions.
-SENTENCE_PAUSE = 0.36
-CLAUSE_PAUSE = 0.12
-GROUP_PAUSE = 0.08       # extra beat between phoneme groups (the model already leaves a gap)
-PARAGRAPH_PAUSE = 0.40   # topic changes
-START_PAD = 0.25
-END_PAD = 0.50
-GROUP_MAX_PHONEMES = 260  # Kokoro is best at ~100-200 tokens and rushes past ~400
+# 0.98 keeps a measured news pace without the slow 0.93 drag. Short commas, a
+# natural beat after sentences, and a longer gap between stories (paragraphs).
+SENTENCE_PAUSE = 0.28
+CLAUSE_PAUSE = 0.07
+PARAGRAPH_PAUSE = 0.55
+START_PAD = 0.20
+END_PAD = 0.40
+CROSSFADE_S = 0.025
+# Render a whole paragraph in one pass when it fits; 510 is the model limit.
+GROUP_MAX_PHONEMES = 480
+
+# Post: gentle de-esser in the 5–9 kHz band, then loudness to about -16 LUFS
+# with a true-peak ceiling, then 160 kbps mono MP3 at the native 24 kHz rate.
+TARGET_LUFS = float(os.environ.get("NEWSY_TTS_LUFS", "-16"))
+TRUE_PEAK_DB = -1.5
+DEESS_INTENSITY = 0.40
+DEESS_MAX = 0.45
+DEESS_FREQ = 0.55  # ~6.6 kHz at 24 kHz (Nyquist 12 kHz)
 
 TRANSITION_RE = re.compile(
     r"(?<=[.!?])\s+(?="
@@ -170,6 +181,17 @@ def silence(seconds: float, sample_rate: int) -> np.ndarray:
     return np.zeros(max(0, int(round(seconds * sample_rate))), dtype=np.float32)
 
 
+def crossfade(a: np.ndarray, b: np.ndarray, sample_rate: int, seconds: float = CROSSFADE_S) -> np.ndarray:
+    """Join two takes with a short overlap so a mid-paragraph split is not a click."""
+    n = int(round(seconds * sample_rate))
+    if n <= 0 or a.size < n or b.size < n:
+        return np.concatenate([a, b])
+    fade_out = np.linspace(1.0, 0.0, n, dtype=np.float32)
+    fade_in = np.linspace(0.0, 1.0, n, dtype=np.float32)
+    mixed = a[-n:] * fade_out + b[:n] * fade_in
+    return np.concatenate([a[:-n], mixed, b[n:]])
+
+
 def speakable_paragraphs(script: str) -> list[str]:
     normalized = normalize(script)
     paras: list[str] = []
@@ -209,12 +231,13 @@ def synthesize_script(
         raise SystemExit("script is empty after cleaning")
 
     sample_rate = 24000
-    chunks: list[np.ndarray] = [silence(START_PAD, sample_rate)]
     t0 = time.perf_counter()
     n_groups = 0
-    for pi, para in enumerate(paras):
+    paragraph_audio: list[np.ndarray] = []
+    for para in paras:
         groups = group_sentences(split_sentences(phonemize(para, lang, engine)))
-        for gi, group in enumerate(groups):
+        take: np.ndarray | None = None
+        for group in groups:
             samples, sr = engine.create(
                 group,
                 voice=voice,
@@ -227,14 +250,18 @@ def synthesize_script(
             )
             sample_rate = int(sr)
             n_groups += 1
-            chunks.append(np.asarray(samples, dtype=np.float32))
-            if gi < len(groups) - 1:
-                chunks.append(silence(GROUP_PAUSE, sample_rate))
-        if pi < len(paras) - 1:
-            chunks.append(silence(PARAGRAPH_PAUSE, sample_rate))
-    chunks[0] = silence(START_PAD, sample_rate)
-    chunks.append(silence(END_PAD, sample_rate))
-    audio = np.concatenate(chunks)
+            piece = np.asarray(samples, dtype=np.float32)
+            take = piece if take is None else crossfade(take, piece, sample_rate)
+        if take is not None:
+            paragraph_audio.append(take)
+    parts: list[np.ndarray] = [silence(START_PAD, sample_rate)]
+    for i, take in enumerate(paragraph_audio):
+        parts.append(take)
+        if i < len(paragraph_audio) - 1:
+            parts.append(silence(PARAGRAPH_PAUSE, sample_rate))
+    parts.append(silence(END_PAD, sample_rate))
+    audio = np.concatenate(parts)
+    # Leave headroom for the MP3 encoder and limiter; no hard peak boost here.
     peak = float(np.max(np.abs(audio))) if audio.size else 0.0
     if peak > 0.95:
         audio = audio * (0.95 / peak)
@@ -252,6 +279,43 @@ def synthesize_script(
     return audio, sample_rate, meta
 
 
+def _loudnorm_measure(wav: Path) -> dict | None:
+    """First pass of EBU R128 loudnorm; returns the measured values or None."""
+    proc = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(wav),
+         "-af", f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK_DB}:LRA=11:print_format=json",
+         "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    matches = list(re.finditer(r"\{[^{}]+\}", proc.stderr or ""))
+    if not matches:
+        return None
+    try:
+        return json.loads(matches[-1].group(0))
+    except json.JSONDecodeError:
+        return None
+
+
+def _post_filter(wav: Path) -> str:
+    """De-esser, loudness to TARGET_LUFS, true-peak limiter. Native sample rate."""
+    deess = f"highpass=f=70,deesser=i={DEESS_INTENSITY}:m={DEESS_MAX}:f={DEESS_FREQ}"
+    # alimiter limit is linear: 10**(-1.5/20) ≈ 0.841
+    limit = f"alimiter=limit=0.84:attack=5:release=50:level=0:latency=1"
+    measured = _loudnorm_measure(wav)
+    if measured and "input_i" in measured:
+        ln = (
+            f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK_DB}:LRA=11:"
+            f"measured_I={measured['input_i']}:"
+            f"measured_LRA={measured['input_lra']}:"
+            f"measured_TP={measured['input_tp']}:"
+            f"measured_thresh={measured['input_thresh']}:"
+            f"offset={measured.get('target_offset', 0)}:linear=true"
+        )
+    else:
+        ln = f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK_DB}:LRA=11"
+    return f"{deess},{ln},{limit}"
+
+
 def write_mp3(audio: np.ndarray, sample_rate: int, dest: Path) -> None:
     dest = dest.resolve()
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -260,9 +324,19 @@ def write_mp3(audio: np.ndarray, sample_rate: int, dest: Path) -> None:
         with tempfile.TemporaryDirectory(prefix="newsy-tts-") as td:
             wav = Path(td) / "audio.wav"
             sf.write(wav, audio, sample_rate, subtype="PCM_16")
-            cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav),
-                   "-ac", "1", "-ar", str(sample_rate), "-c:a", "libmp3lame", "-f", "mp3",
-                   "-b:a", MP3_BITRATE, str(tmp_mp3)]
+            flt = _post_filter(wav)
+            cmd = [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(wav),
+                "-af", flt,
+                "-ac", "1",
+                "-ar", str(sample_rate),  # keep Kokoro's 24 kHz; do not resample
+                "-c:a", "libmp3lame",
+                "-f", "mp3",
+                "-b:a", MP3_BITRATE,
+                "-compression_level", "2",
+                str(tmp_mp3),
+            ]
             proc = subprocess.run(cmd, capture_output=True, text=True)
             if proc.returncode != 0 or not tmp_mp3.is_file() or tmp_mp3.stat().st_size < 256:
                 err = (proc.stderr or proc.stdout or "ffmpeg failed").strip()
