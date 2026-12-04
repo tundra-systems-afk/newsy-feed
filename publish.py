@@ -16,6 +16,7 @@ FEED_PATH = ROOT / "feed.json"
 PAGES_BASE = "https://tundra-systems-afk.github.io/newsy-feed"
 MAX_ITEMS = 20
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+VOICE_RE = re.compile(r"^[a-z]{2}_[a-z0-9]{2,30}$")
 AUDIO_EXTS = {".mp3", ".m4a", ".ogg"}
 KINDS = {"briefing", "breaking"}
 
@@ -91,6 +92,12 @@ def validate_item(raw: object, source: str, expected_id: str | None = None) -> d
     else:
         audio_src = None
 
+    voice = raw.get("voice", None)
+    if voice is not None and not (isinstance(voice, str) and VOICE_RE.match(voice)):
+        voice = None  # optional metadata; never block publishing over it
+    if audio_src is None:
+        voice = None  # no synthesized audio, so no voice to report
+
     return {
         "id": item_id,
         "time": time_out,
@@ -100,6 +107,7 @@ def validate_item(raw: object, source: str, expected_id: str | None = None) -> d
         "headlines": [h.strip() for h in headlines],
         "script": script.strip(),
         "audio_src": audio_src,
+        "voice": voice,
     }
 
 
@@ -113,6 +121,8 @@ def public_item(item: dict) -> dict:
         "script": item["script"],
         "audio_url": item.get("audio_url"),
     }
+    if item.get("voice"):
+        out["voice"] = item["voice"]
     return out
 
 
@@ -150,6 +160,7 @@ def load_existing_feed() -> list[dict]:
                 "headlines": [h.strip() for h in headlines] if headlines else headlines,
                 "script": script,
                 "audio_url": audio_url,
+                "voice": raw.get("voice") if isinstance(raw.get("voice"), str) and VOICE_RE.match(raw["voice"]) and audio_url else None,
             }
         )
     return items

@@ -42,7 +42,7 @@ mkdir -p "$INBOX"
 # and may be left dirty after a failed commit; publish.py will rebuild them.
 # Inbox is never a tracked publish artifact.
 dirty="$(git status --porcelain --untracked-files=no -- . \
-  ':!feed.json' ':!audio' ':!publish.log' ':!.publish.lock' || true)"
+  ':!feed.json' ':!audio' ':!publish.log' ':!.publish.lock' ':!tts' || true)"
 if [[ -n "$dirty" ]]; then
   log "ERROR repo has unexpected uncommitted changes; inbox items were left in place"
   printf '%s\n' "$dirty" | tee -a "$LOG" >&2
@@ -71,8 +71,9 @@ TTS_SCRIPT="$ROOT/tts/synthesize.py"
 if compgen -G "$INBOX/*.json" > /dev/null; then
   if [[ -x "$TTS_PYTHON" && -f "$TTS_SCRIPT" ]]; then
     set +e
-    "$TTS_PYTHON" "$TTS_SCRIPT" --inbox "$INBOX" 2> >(tee -a "$LOG" >&2)
-    tts_status=$?
+    # grep drops harmless library warnings; timeout keeps a hang from blocking the publish.
+    timeout 900 "$TTS_PYTHON" "$TTS_SCRIPT" --inbox "$INBOX" 2>&1 >/dev/null | { grep -v -E 'UserWarning|warnings.warn' || true; } | tee -a "$LOG" >&2
+    tts_status=${PIPESTATUS[0]}
     set -e
     if [ "$tts_status" -ne 0 ]; then
       log "WARN TTS failed (exit $tts_status); publishing without synthesized audio"
