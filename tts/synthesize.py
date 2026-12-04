@@ -2,7 +2,7 @@
 """Synthesize a Newsy briefing script to mono MP3 with Kokoro-82M (CPU).
 
 Pipeline: script -> normalize.py (speakable text + phoneme markers) -> espeak
-phonemes with lexicon overrides -> Kokoro (is_phonemes=True) -> de-ess, loudnorm to -16 LUFS, 160 kbps mono MP3 at native 24 kHz.
+phonemes with lexicon overrides -> Kokoro (is_phonemes=True) -> de-ess, loudnorm to -16 LUFS, soxr resample to 44.1 kHz, 128 kbps mono MPEG-1 MP3.
 
 Used by /workspace/newsy-feed/publish.sh when an inbox item has audio_file null.
 Voices alternate between af_heart and bm_george on successive items; the voice used
@@ -42,7 +42,8 @@ VOICE_ROTATION = [v for v in os.environ.get("NEWSY_TTS_ROTATION", "af_heart,bm_g
 DEFAULT_VOICE = VOICE_ROTATION[0]
 DEFAULT_SPEED = float(os.environ.get("NEWSY_TTS_SPEED", "0.98"))
 VOICE_SPEED = {"af_heart": 0.98, "bm_george": 0.98}
-MP3_BITRATE = os.environ.get("NEWSY_TTS_BITRATE", "160k")
+MP3_BITRATE = os.environ.get("NEWSY_TTS_BITRATE", "128k")
+OUTPUT_RATE = int(os.environ.get("NEWSY_TTS_RATE", "44100"))
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx"
 VOICES_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin"
 
@@ -59,8 +60,9 @@ CROSSFADE_S = 0.025
 # Render a whole paragraph in one pass when it fits; 510 is the model limit.
 GROUP_MAX_PHONEMES = 480
 
-# Post: gentle de-esser in the 5–9 kHz band, then loudness to about -16 LUFS
-# with a true-peak ceiling, then 160 kbps mono MP3 at the native 24 kHz rate.
+# Post: gentle de-esser in the 5–9 kHz band, loudness to about -16 LUFS with a
+# true-peak ceiling, then soxr resample to 44.1 kHz and 128 kbps mono MPEG-1 MP3
+# (24 kHz / 160k was MPEG-2 and many Android players reject it).
 TARGET_LUFS = float(os.environ.get("NEWSY_TTS_LUFS", "-16"))
 TRUE_PEAK_DB = -1.5
 DEESS_INTENSITY = 0.40
@@ -297,7 +299,7 @@ def _loudnorm_measure(wav: Path) -> dict | None:
 
 
 def _post_filter(wav: Path) -> str:
-    """De-esser, loudness to TARGET_LUFS, true-peak limiter. Native sample rate."""
+    """De-esser and loudness at 24 kHz, then soxr resample to OUTPUT_RATE."""
     deess = f"highpass=f=70,deesser=i={DEESS_INTENSITY}:m={DEESS_MAX}:f={DEESS_FREQ}"
     # alimiter limit is linear: 10**(-1.5/20) ≈ 0.841
     limit = f"alimiter=limit=0.84:attack=5:release=50:level=0:latency=1"
@@ -313,7 +315,8 @@ def _post_filter(wav: Path) -> str:
         )
     else:
         ln = f"loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK_DB}:LRA=11"
-    return f"{deess},{ln},{limit}"
+    resample = f"aresample={OUTPUT_RATE}:resampler=soxr:precision=28"
+    return f"{deess},{ln},{limit},{resample}"
 
 
 def write_mp3(audio: np.ndarray, sample_rate: int, dest: Path) -> None:
@@ -330,7 +333,7 @@ def write_mp3(audio: np.ndarray, sample_rate: int, dest: Path) -> None:
                 "-i", str(wav),
                 "-af", flt,
                 "-ac", "1",
-                "-ar", str(sample_rate),  # keep Kokoro's 24 kHz; do not resample
+                "-ar", str(OUTPUT_RATE),  # MPEG-1: 44.1 kHz, after soxr in the filter graph
                 "-c:a", "libmp3lame",
                 "-f", "mp3",
                 "-b:a", MP3_BITRATE,
