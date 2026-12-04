@@ -1,7 +1,20 @@
 {
   "version": 1,
-  "updated": "2026-12-03T23:00:00-09:00",
+  "updated": "2026-12-04T14:00:00-09:00",
   "items": [
+    {
+      "id": "2026-12-04T14-00-00-0900",
+      "time": "2026-12-04T14:00:00-09:00",
+      "kind": "briefing",
+      "title": "US unexpectedly sheds jobs; Nvidia delays filing as AI sell-off deepens",
+      "headlines": [
+        "US economy unexpectedly loses 6,000 jobs in November; unemployment dips to 4%",
+        "Nvidia delays quarterly filing amid board probe of CEO; Nasdaq falls 2.4%",
+        "Supreme Court clears way for Fort Hood shooter Nidal Hasan's execution"
+      ],
+      "script": "This is your news update for Friday, two PM Alaska time.\n\nFirst, the headlines. The U.S. economy unexpectedly lost six thousand jobs in November. Nvidia is delaying its quarterly filing as its board investigates chief executive Jensen Huang. And the Supreme Court has cleared the way for the execution of Fort Hood shooter Nidal Hasan.\n\nWe begin with the economy. U.S. employers shed six thousand jobs last month, according to the Labor Department. Economists surveyed by Dow Jones had expected a gain of about eighty-six thousand. The unemployment rate fell to four percent, but CNBC and NPR report that was because the labor force shrank. September and October gains were also revised lower. The Associated Press points to retirements and the immigration crackdown as forces reshaping the job market. The report lands days before a Federal Reserve meeting where, CNBC reports, a rate increase is widely expected.\n\nIn business news, Wall Street fell sharply as the sell-off in artificial intelligence stocks deepened. The S and P five hundred lost about one and a half percent. The Nasdaq dropped more than two percent, and the Dow fell nearly four hundred points. Nvidia shares slid about eight percent. Reuters reports the company said it cannot file its quarterly report on time, citing a board investigation into Mr Huang and possible export-control violations. Nvidia says it expects to file within the five-day extension period. Pressure on the sector began with a Wall Street Journal report that OpenAI is running about twenty percent behind its fourth-quarter revenue target. The Guardian and CNBC say that report hit chipmakers and cloud computing firms hard. Bitcoin fell below fifty thousand dollars for the first time in two years, according to CNBC. Oil also slipped, with Brent crude settling near ninety-two dollars a barrel.\n\nTo the world. Indonesia's police say at least sixty-two people have been killed in riots in Papua since Tuesday. Reuters notes it could not independently verify that figure, and foreign reporters need special permission to enter the region. Singapore's CNA reports more than eleven thousand people have been evacuated.\n\nIran's president, Masoud Pezeshkian, says Tehran is ready for dialogue with Washington. Reuters and Fox News report he wants guarantees against further attacks.\n\nIn Haiti, Haitian and Salvadoran forces have seized key sites from gangs near Port-au-Prince, according to Reuters and the Associated Press.\n\nIn politics, the Supreme Court denied Nidal Hasan's request to halt his execution. The order gave no reasons and noted no dissents. The Associated Press reports he is set to die by firing squad on Saturday. It would be the military's first execution since nineteen sixty-one.\n\nIn Congress, lawmakers have one week to avoid a government shutdown. The Hill reports Senate leaders favor a broad package, while the House prefers a narrow stopgap.\n\nHere in Alaska, the Anchorage Assembly voted eight to three against requiring candidates to gather signatures to get on city ballots, the Anchorage Daily News reports.\n\nAlaska and Yukon have signed an agreement on the shared Fortymile caribou herd. The Alaska Beacon reports a joint committee will recommend how to divide the harvest by twenty twenty-eight.\n\nAnd a fatal crash closed the Parks Highway south of Cantwell earlier today, according to the Daily News.\n\nOnce again, the top story. The U.S. lost six thousand jobs in November, a surprise drop ahead of next week's Fed meeting.\n\nThat's the latest. Your next update is this evening.",
+      "audio_url": null
+    },
     {
       "id": "2026-12-03T23-00-00-0900",
       "time": "2026-12-03T23:00:00-09:00",
