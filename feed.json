@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-03T19:00:00-09:00",
+  "updated": "2026-12-03T21:48:17-09:00",
   "items": [
+    {
+      "id": "2026-12-03T21-48-17-09-00",
+      "time": "2026-12-03T21:48:17-09:00",
+      "kind": "breaking",
+      "title": "Nasdaq futures slide on report OpenAI missing revenue targets",
+      "headlines": [
+        "Nasdaq futures slide on report OpenAI missing revenue targets"
+      ],
+      "script": "Breaking news. U.S. stock futures have fallen sharply overnight after a report that OpenAI is missing its own revenue targets. Nasdaq 100 futures are down between two and roughly two and a half percent, with S and P 500 futures down about one percent. The Wall Street Journal reports that the ChatGPT maker ended November with about fifty billion dollars in annualized revenue, nearly twenty percent below its internal outlook for the quarter. Reuters says it could not immediately verify the report, and OpenAI did not immediately respond to requests for comment. Investors are also awaiting Friday's U.S. jobs report.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-03T21-48-17-09-00.mp3",
+      "voice": "af_heart"
+    },
     {
       "id": "2026-12-03T19-00-00-0900",
       "time": "2026-12-03T19:00:00-09:00",
