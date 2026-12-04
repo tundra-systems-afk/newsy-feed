@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updated": "2026-12-03T14:24:37-09:00",
+  "updated": "2026-12-03T19:00:00-09:00",
   "items": [
+    {
+      "id": "2026-12-03T19-00-00-0900",
+      "time": "2026-12-03T19:00:00-09:00",
+      "kind": "briefing",
+      "title": "Trump weighs in on Nvidia probe; Senate eyes Iran limits in funding deal",
+      "headlines": [
+        "Trump says the Nvidia investigation should be tough but brief if it finds nothing",
+        "Senators work on a funding deal that could limit offensive operations against Iran",
+        "Major tech companies urge a fast move to quantum-safe encryption"
+      ],
+      "script": "This is your news update for Thursday, seven PM Alaska time.\n\nFirst, the headlines.\n\nPresident Trump says the probe into Nvidia's chief should be tough, but brief if it finds nothing.\n\nSenators are working on a funding deal that could limit offensive operations against Iran.\n\nAnd eight major tech companies are urging a fast move to quantum-safe encryption.\n\nWe begin in Washington. President Trump has weighed in on the Senate grilling of Nvidia chief executive Jensen Huang. In a social media post during the hearing, he said the investigation should be strong, tough and concise. According to The Hill, he called Huang the Babe Ruth of the chip industry. He also attacked Democratic Senators Elizabeth Warren and Richard Blumenthal. TechCrunch notes the Justice Department has said it has found no evidence of wrongdoing by Nvidia.\n\nTurning to world news. Ukraine says it struck one of Russia's largest oil refineries, about six hundred miles from the front. Ukraine's General Staff said drones hit the Taneco plant in Tatarstan overnight. A local mayor reported damage to an industrial zone. The Kyiv Independent said it could not independently verify the strike.\n\nOff West Africa, accounts differ on a migrant boat disaster near Mauritania. A Senegalese official told the BBC that two hundred and twenty-four people died. The UN migration agency earlier said more than one hundred were feared dead. Mauritania's coast guard has disputed that the boat capsized.\n\nIn business news, Wall Street finished mixed. The Dow slipped about a fifth of a percent, ending a seven-day winning streak. The S and P five hundred was nearly flat, and the Nasdaq rose about a third of a percent. After the bell, SentinelOne jumped about fourteen percent on stronger results, according to Investing dot com. Guidewire fell about fifteen percent, and UiPath about nine, on weaker outlooks. The November jobs report is due Friday morning.\n\nIn technology, Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and others issued a joint statement. They urged organisations to speed up adoption of post-quantum encryption standards. The National Security Agency separately told national security system owners to switch immediately. It cited recent AI-related discoveries affecting some cryptography. But the cybersecurity agency CISA said the advances are not an immediate, widespread threat.\n\nIn politics, Senate leaders say they see a path to avoid a shutdown before the December eleventh deadline. According to Roll Call and HuffPost, Democrats want to bar funding for offensive operations against Iran. Republicans are reported to be open to some limits, but resist cutting funds for the naval blockade.\n\nHere in Alaska, a recount has confirmed independent Brent Johnson's win in a Kenai Peninsula House seat. State results show he beat Republican Representative Sarah Vance by fifty-three votes. The Alaska Beacon reports the incoming House majority coalition stays at twenty-five members.\n\nAnd a large storm is bringing heavy snow and rain along the Gulf coast. The National Weather Service says Anchorage could see up to two inches of snow overnight. Heavier snow is expected on Turnagain and Thompson passes.\n\nTo recap our top story: President Trump says the Nvidia investigation should be tough, but end quickly if nothing is found.\n\nThat's the latest. Your next update is later tonight.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-03T19-00-00-0900.mp3",
+      "voice": "bm_george"
+    },
     {
       "id": "2026-12-03-1400",
       "time": "2026-12-03T14:24:37-09:00",
