@@ -42,6 +42,8 @@ This repo is public on purpose so the Android app can fetch the feed with no log
 1. Write `/workspace/newsy-feed/inbox/<id>.json` with the fields in [PUBLISH.md](PUBLISH.md).
 2. Run `/workspace/newsy-feed/publish.sh`.
 
+`publish.sh` first runs a privacy filter (`privacy.py`, terms in `privacy-terms.txt` on the box) so personal portfolio updates never reach the public feed, then synthesizes audio if needed.
+
 The script validates the inbox, copies audio into `audio/`, rebuilds `feed.json`, commits, and pushes. It is safe to run again (idempotent) and uses `flock` so two runs cannot overlap. Success is logged to `/workspace/newsy-feed/publish.log` and the script exits 0. Inbox files are left in place if anything fails.
 
 Do not put tokens, passwords, or private names in this repo.

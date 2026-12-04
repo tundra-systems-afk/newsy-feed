@@ -9,6 +9,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import privacy
+
 ROOT = Path(__file__).resolve().parent
 INBOX = ROOT / "inbox"
 AUDIO = ROOT / "audio"
@@ -64,8 +66,8 @@ def validate_item(raw: object, source: str, expected_id: str | None = None) -> d
         fail(f"{source}: kind must be 'briefing' or 'breaking'")
 
     headlines = raw.get("headlines")
-    if not isinstance(headlines, list) or len(headlines) != 3:
-        fail(f"{source}: headlines must be an array of exactly 3 strings")
+    if not isinstance(headlines, list) or not (0 <= len(headlines) <= 3):
+        fail(f"{source}: headlines must be an array of 0 to 3 strings")
     if any(not isinstance(h, str) or not h.strip() for h in headlines):
         fail(f"{source}: each headline must be a non-empty string")
 
@@ -146,7 +148,7 @@ def load_existing_feed() -> list[dict]:
         # Existing items may predate kind/headlines. Keep them if present; do not invent.
         kind = raw.get("kind") if raw.get("kind") in KINDS else "briefing"
         headlines = raw.get("headlines")
-        if not (isinstance(headlines, list) and len(headlines) == 3 and all(isinstance(h, str) and h.strip() for h in headlines)):
+        if not (isinstance(headlines, list) and 0 <= len(headlines) <= 3 and all(isinstance(h, str) and h.strip() for h in headlines)):
             headlines = []
         script = raw.get("script") if isinstance(raw.get("script"), str) else ""
         title = raw.get("title") if isinstance(raw.get("title"), str) else raw["id"]
@@ -183,13 +185,33 @@ def main() -> None:
     # so a bad file cannot leave a half-updated tree.
     pending: list[dict] = []
     seen_ids: set[str] = set()
+    incoming_kept: list[Path] = []
+    terms = privacy.load_terms()
     for path in incoming_files:
         expected_id = path.stem
-        item = validate_item(load_json(path), path.name, expected_id=expected_id)
+        raw = load_json(path)
+        if isinstance(raw, dict):
+            filtered, removed = privacy.filter_item(raw, terms)
+            if removed:
+                privacy.warn(f"privacy id={filtered.get('id', expected_id)} removed={removed}")
+            script = filtered.get("script") if isinstance(filtered.get("script"), str) else ""
+            if not script.strip():
+                rejected = path.parent / "rejected"
+                rejected.mkdir(parents=True, exist_ok=True)
+                privacy._atomic_write_json(rejected / path.name, filtered)
+                path.unlink(missing_ok=True)
+                privacy.warn(f"privacy id={filtered.get('id', expected_id)} dropped=1 (nothing left to publish)")
+                continue
+            if removed:
+                privacy._atomic_write_json(path, filtered)
+            raw = filtered
+        item = validate_item(raw, path.name, expected_id=expected_id)
         if item["id"] in seen_ids:
             fail(f"{path.name}: duplicate id {item['id']!r} in the inbox")
         seen_ids.add(item["id"])
         pending.append(item)
+        incoming_kept.append(path)
+    incoming_files = incoming_kept
 
     for item in pending:
         if item["audio_src"] is not None:

@@ -64,6 +64,24 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
   fi
 fi
 
+# Privacy backstop: drop personal-finance sentences before TTS or publishing.
+# Fail closed if the filter cannot run, so personal text cannot slip through.
+PRIVACY="$ROOT/privacy.py"
+if [[ ! -f "$PRIVACY" ]]; then
+  log "ERROR privacy.py is missing; refusing to publish"
+  exit 1
+fi
+if compgen -G "$INBOX/*.json" > /dev/null; then
+  set +e
+  python3 "$PRIVACY" --inbox "$INBOX" 2> >(tee -a "$LOG" >&2)
+  priv_status=$?
+  set -e
+  if [ "$priv_status" -ne 0 ]; then
+    log "ERROR privacy filter failed (exit $priv_status); inbox items were left in place"
+    exit 1
+  fi
+fi
+
 # When an inbox item has no audio_file, synthesize a newsreader MP3 from the
 # script. Failures are logged as WARN and the item still publishes without audio.
 TTS_PYTHON="${NEWSY_TTS_PYTHON:-/workspace/newsy-tts/venv/bin/python}"

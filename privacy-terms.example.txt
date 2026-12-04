@@ -1,0 +1,30 @@
+# Example privacy term list for the public Newsy feed.
+# Copy to privacy-terms.txt on the box (that live file is gitignored) and add
+# any account tails, exact figures, or held tickers there — do not put those
+# in this example, which is public.
+#
+#   phrase:   drop the sentence if the phrase appears (case-insensitive)
+#   ticker:   drop the sentence only when the ticker is framed personally
+#   figure:   drop the sentence if this exact figure appears (commas and $ optional)
+#   account:  drop the sentence if this 4-digit account tail appears (including "ending in")
+
+MCP
+Robinhood
+your portfolio
+your account
+your stocks
+your holdings
+your watch list
+your watchlist
+Roth
+drawdown
+P&L
+P and L
+deposited
+trading account
+the MCP account
+
+# Add local-only terms in privacy-terms.txt, for example:
+# account:0000
+# figure:2,315.40
+# ticker:ABCD

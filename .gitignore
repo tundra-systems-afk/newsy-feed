@@ -11,3 +11,6 @@ inbox/*.ogg
 inbox/.tts/
 inbox/*.tmp
 *.json.tmp
+inbox/rejected/
+# Live privacy term list (may contain account tails, figures, tickers)
+privacy-terms.txt

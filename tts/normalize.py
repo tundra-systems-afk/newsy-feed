@@ -88,7 +88,7 @@ def digits_words(s: str) -> str:
 
 
 def num_words(s: str) -> str:
-    """'1,047.87' -> 'one thousand forty-seven point eight seven'."""
+    """'2,315.40' -> 'two thousand three hundred fifteen point four zero'."""
     s = s.replace(",", "")
     neg = s.startswith("-")
     s = s.lstrip("+-")
