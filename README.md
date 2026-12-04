@@ -35,7 +35,7 @@ This repo is public on purpose so the Android app can fetch the feed with no log
 }
 ```
 
-`audio_url` is an absolute Pages URL such as `https://tundra-systems-afk.github.io/newsy-feed/audio/<id>.mp3`, or `null` if there is no audio file (the app should speak `script`).
+`audio_url` is an absolute Pages URL such as `https://tundra-systems-afk.github.io/newsy-feed/audio/<id>.mp3`, or `null` if there is no audio file (the app should speak `script`). When Newsy leaves `audio_file` null, `publish.sh` renders a Kokoro newsreader MP3 and sets `audio_url` automatically.
 
 ## How Newsy publishes
 

@@ -7,3 +7,7 @@ inbox/processed/
 inbox/*.mp3
 inbox/*.m4a
 inbox/*.ogg
+# Local TTS scratch (models and venv live in /workspace/newsy-tts)
+inbox/.tts/
+inbox/*.tmp
+*.json.tmp

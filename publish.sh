@@ -30,8 +30,8 @@ if ! command -v flock >/dev/null; then
 fi
 
 exec 9>"$LOCK"
-if ! flock -w 120 9; then
-  log "ERROR could not get the publish lock within 120 seconds"
+if ! flock -w 360 9; then
+  log "ERROR could not get the publish lock within 360 seconds"
   exit 1
 fi
 
@@ -61,6 +61,24 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
     log "ERROR unpushed commit could not be pushed; retrying once after rebase"
     git pull --rebase origin main || die "rebase failed; inbox items were left in place"
     git push origin main || die "git push failed; inbox items were left in place"
+  fi
+fi
+
+# When an inbox item has no audio_file, synthesize a newsreader MP3 from the
+# script. Failures are logged as WARN and the item still publishes without audio.
+TTS_PYTHON="${NEWSY_TTS_PYTHON:-/workspace/newsy-tts/venv/bin/python}"
+TTS_SCRIPT="$ROOT/tts/synthesize.py"
+if compgen -G "$INBOX/*.json" > /dev/null; then
+  if [[ -x "$TTS_PYTHON" && -f "$TTS_SCRIPT" ]]; then
+    set +e
+    "$TTS_PYTHON" "$TTS_SCRIPT" --inbox "$INBOX" 2> >(tee -a "$LOG" >&2)
+    tts_status=$?
+    set -e
+    if [ "$tts_status" -ne 0 ]; then
+      log "WARN TTS failed (exit $tts_status); publishing without synthesized audio"
+    fi
+  else
+    log "WARN TTS is not installed ($TTS_PYTHON or $TTS_SCRIPT missing); publishing without synthesized audio"
   fi
 fi
 

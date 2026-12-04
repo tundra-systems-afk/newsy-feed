@@ -40,7 +40,7 @@ Required fields:
 | `title` | Non-empty string, e.g. `Newsy · 7 PM`. |
 | `headlines` | Array of exactly three non-empty strings. |
 | `script` | Full spoken script, plain text, non-empty. |
-| `audio_file` | `null`, or an absolute box path to an existing `.mp3`, `.m4a`, or `.ogg` file. |
+| `audio_file` | `null`, or an absolute box path to an existing `.mp3`, `.m4a`, or `.ogg` file. If `null`, `publish.sh` synthesizes a newsreader MP3 from `script` with Kokoro and fills this in. If synthesis fails, the item still publishes with `audio_url` set to `null`. |
 
 Do not put tokens or private names in the file. If you have audio, keep the original file where it is; the script copies it into the repo.
 
@@ -50,7 +50,7 @@ Do not put tokens or private names in the file. If you have audio, keep the orig
 /workspace/newsy-feed/publish.sh
 ```
 
-That is the whole publish step. It validates every `inbox/*.json` file, copies audio to `audio/<id>.<ext>`, sets `audio_url` to the absolute Pages URL (or `null`), rebuilds `feed.json` (newest first, last 20 items, old audio pruned), commits, and pushes. Two runs at once are serialized with `flock`. Running it twice with the same inbox item updates that item in place and will not create duplicates.
+That is the whole publish step. If `audio_file` is `null`, it first synthesizes `audio` from `script` with the Kokoro newsreader voice (logged to `publish.log`). It then validates every `inbox/*.json` file, copies audio to `audio/<id>.<ext>`, sets `audio_url` to the absolute Pages URL (or `null` if there is no audio), rebuilds `feed.json` (newest first, last 20 items, old audio pruned), commits, and pushes. Two runs at once are serialized with `flock`. Running it twice with the same inbox item updates that item in place and will not create duplicates.
 
 On success the script exits 0 and appends a line starting with `OK` to `/workspace/newsy-feed/publish.log`. Inbox files are then moved to `inbox/processed/`.
 
