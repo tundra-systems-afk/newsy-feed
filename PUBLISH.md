@@ -40,6 +40,7 @@ Required fields:
 | `title` | Non-empty string, e.g. `Newsy · 7 PM`. |
 | `headlines` | Array of exactly three non-empty strings. |
 | `script` | Full spoken script, plain text, non-empty. |
+| `voice` | Optional. Set automatically by TTS (`af_heart` / `bm_george`, alternating); only include it to force a voice. |
 | `audio_file` | `null`, or an absolute box path to an existing `.mp3`, `.m4a`, or `.ogg` file. If `null`, `publish.sh` synthesizes a newsreader MP3 from `script` with Kokoro and fills this in. If synthesis fails, the item still publishes with `audio_url` set to `null`. |
 
 Do not put tokens or private names in the file. If you have audio, keep the original file where it is; the script copies it into the repo.

@@ -1,12 +1,14 @@
 # Newsy newsreader TTS
 
-`publish.sh` calls `synthesize.py` whenever an inbox item has `audio_file` set to `null`. The script is read aloud with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) on CPU, then written as a 96 kbps mono MP3. The default voice is `af_heart`, a polished American newsreader with the highest Kokoro quality grade. Speed is 0.93, with short pauses between sentences and a slightly longer beat at topic changes.
+`publish.sh` calls `synthesize.py` whenever an inbox item has `audio_file` set to `null`. Pipeline:
 
-To try a different voice, set `NEWSY_TTS_VOICE` before running `publish.sh`. Useful options, with sample clips in `/workspace/attachments/`:
+1. `normalize.py` rewrites the written script into speakable text using broadcast conventions (AP/NPR/BBC): times (`7:00 PM AKST` -> "seven p m Alaska Standard Time", read as a smooth "pee em", never "P...M"), money (`$4.3B` -> "four point three billion dollars"), percentages (`-3.6%`), decimals, ordinals, years, dates, ranges (`51-49` -> "fifty-one to forty-nine"), units, state abbreviations, titles (`Dr.`, `Sen.`, `St.`), dotted initialisms (`U.S.`), all-caps acronyms (letters, or words like NATO), tickers, Roman numerals, symbols, dashes, quotes and parentheses.
+2. `lexicon.json` holds pronunciations for names and places (Anchorage, Murkowski, Dunleavy, Nvidia, Nebius, CoreWeave, Kyiv...). Add a word under `phonemes` (IPA, en-US style; converted for the British voice) and it takes effect on the next publish. `acronym_words` are read as words, `acronym_letters` are always spelled.
+3. Text is phonemized with espeak, lexicon words are spliced in as phonemes, and any stray `.` inside a word is removed (a dot between phonemes made Kokoro insert a sentence pause mid-word).
+4. Kokoro-82M (CPU) renders phoneme groups of about 260 characters, with short pauses between sentences and a longer beat at topic changes, then ffmpeg writes a 96 kbps mono MP3.
 
-- `af_heart` (default) — American female, most natural
-- `bf_emma` — British female, BBC-like
-- `am_michael` — American male, Reuters-like
-- `bm_george` — British male
+Voices alternate between `af_heart` and `bm_george` on successive items. The assignment is persisted in `/workspace/newsy-tts/voice-state.json`, written back to the inbox item as `voice`, and published as an optional `voice` field in `feed.json`. An item may set `voice` itself to override. Re-publishing an item keeps its voice.
 
-The Python environment and model files live outside this repo, in `/workspace/newsy-tts/` (venv + `models/kokoro-v1.0.onnx` + `models/voices-v1.0.bin`). If they are missing, `synthesize.py` will try to download the models; the venv has to be recreated by hand (`python3 -m venv /workspace/newsy-tts/venv && /workspace/newsy-tts/venv/bin/pip install -U kokoro-onnx soundfile`). Synthesis failures are logged as `WARN` and the briefing still publishes without `audio_url`.
+Debug: `synthesize.py --show --text "..."` prints the normalized text and phonemes without audio. `NEWSY_TTS_ROTATION=af_heart` disables alternation.
+
+The Python environment and models live outside this repo, in `/workspace/newsy-tts/` (venv, `models/kokoro-v1.0.onnx`, `models/voices-v1.0.bin`, plus a local faster-whisper `small` for ASR checks in `asr_check.py`). If they are missing, `synthesize.py` downloads the models; recreate the venv with `python3 -m venv /workspace/newsy-tts/venv && /workspace/newsy-tts/venv/bin/pip install -U kokoro-onnx soundfile num2words faster-whisper`. espeak-ng must be installed (`apt install espeak-ng`). Synthesis failures are logged as `WARN` and the briefing still publishes without `audio_url`.
