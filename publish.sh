@@ -64,8 +64,11 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
   fi
 fi
 
-if ! python3 "$ROOT/publish.py"; then
-  status=$?
+set +e
+python3 "$ROOT/publish.py"
+status=$?
+set -e
+if [ "$status" -ne 0 ]; then
   log "ERROR publish.py failed (exit $status); inbox items were left in place"
   exit "$status"
 fi
