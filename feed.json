@@ -1,7 +1,20 @@
 {
   "version": 1,
-  "updated": "2026-12-03T14:24:37-09:00",
+  "updated": "2026-12-03T15:20:00-09:00",
   "items": [
+    {
+      "id": "zz-publish-test",
+      "time": "2026-12-03T15:20:00-09:00",
+      "kind": "briefing",
+      "title": "Newsy · publish test",
+      "headlines": [
+        "This is a publish.sh test item",
+        "It should be removed after the test",
+        "Do not treat this as a real briefing"
+      ],
+      "script": "This is a publish.sh test item and should not stay on the feed.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/zz-publish-test.mp3"
+    },
     {
       "id": "2026-12-03-1400",
       "time": "2026-12-03T14:24:37-09:00",
