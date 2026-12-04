@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newsy feed</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0 auto;
+      max-width: 42rem;
+      padding: 2rem 1.25rem 4rem;
+      font: 16px/1.55 Georgia, "Times New Roman", serif;
+      color: #f3efe4;
+      background: #16141c;
+    }
+    h1 { font-size: 1.6rem; font-weight: 400; letter-spacing: .04em; margin: 0 0 .25rem; }
+    .sub { color: #b7b0a3; margin: 0 0 2rem; font-size: .95rem; }
+    article {
+      border-top: 1px solid #3a3544;
+      padding: 1.25rem 0 1.5rem;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 .2rem; font-weight: 400; }
+    time { color: #b7b0a3; font-size: .9rem; }
+    .row { display: flex; gap: .6rem; align-items: center; margin: .75rem 0 1rem; }
+    button {
+      font: inherit;
+      padding: .35rem .9rem;
+      border: 1px solid #c9a44a;
+      background: transparent;
+      color: #e8c56b;
+      cursor: pointer;
+    }
+    button:hover { background: #c9a44a; color: #16141c; }
+    pre {
+      white-space: pre-wrap;
+      font: inherit;
+      margin: 0;
+      color: #ece7db;
+    }
+    a { color: #e8c56b; }
+    .empty { color: #b7b0a3; }
+  </style>
+</head>
+<body>
+  <h1>Newsy</h1>
+  <p class="sub">Audio news briefings. Machine feed: <a href="feed.json">feed.json</a></p>
+  <div id="list"><p class="empty">Loading…</p></div>
+  <script>
+    const list = document.getElementById("list");
+    let speakingId = null;
+
+    function fmtTime(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Anchorage",
+        weekday: "short", month: "short", day: "numeric",
+        hour: "numeric", minute: "2-digit", timeZoneName: "short"
+      }).format(d);
+    }
+
+    function stopAll(audio) {
+      speechSynthesis.cancel();
+      if (audio && !audio.paused) audio.pause();
+    }
+
+    function playItem(item, btn, audio) {
+      if (speakingId === item.id) {
+        stopAll(audio);
+        speakingId = null;
+        btn.textContent = "Play";
+        return;
+      }
+      document.querySelectorAll("button[data-play]").forEach((b) => b.textContent = "Play");
+      stopAll(audio);
+      speakingId = item.id;
+      btn.textContent = "Stop";
+      const done = () => { if (speakingId === item.id) { speakingId = null; btn.textContent = "Play"; } };
+      if (item.audio_url && audio) {
+        audio.src = item.audio_url;
+        audio.onended = done;
+        audio.play().catch(done);
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(item.script || "");
+      u.onend = done;
+      u.onerror = done;
+      speechSynthesis.speak(u);
+    }
+
+    fetch("feed.json?t=" + Date.now())
+      .then((r) => r.json())
+      .then((feed) => {
+        const items = feed.items || [];
+        if (!items.length) {
+          list.innerHTML = '<p class="empty">No briefings yet.</p>';
+          return;
+        }
+        list.innerHTML = "";
+        for (const item of items) {
+          const art = document.createElement("article");
+          const h2 = document.createElement("h2");
+          h2.textContent = item.title || "Newsy";
+          const t = document.createElement("time");
+          t.dateTime = item.time || "";
+          t.textContent = fmtTime(item.time || "");
+          const row = document.createElement("div");
+          row.className = "row";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.play = "1";
+          btn.textContent = "Play";
+          const audio = document.createElement("audio");
+          audio.preload = "none";
+          btn.addEventListener("click", () => playItem(item, btn, audio));
+          row.append(btn, audio);
+          const pre = document.createElement("pre");
+          pre.textContent = item.script || "";
+          art.append(h2, t, row, pre);
+          list.append(art);
+        }
+      })
+      .catch(() => {
+        list.innerHTML = '<p class="empty">Could not load the feed.</p>';
+      });
+  </script>
+</body>
+</html>
