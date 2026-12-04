@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# Publish Newsy inbox items to GitHub Pages.
+# Newsy writes /workspace/newsy-feed/inbox/<id>.json, then runs this script.
+# Inbox files are never deleted or moved until the feed is on origin/main.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LOCK="$ROOT/.publish.lock"
+LOG="$ROOT/publish.log"
+INBOX="$ROOT/inbox"
+PROCESSED="$INBOX/processed"
+FEED_URL="https://tundra-systems-afk.github.io/newsy-feed/feed.json"
+
+log() {
+  local line
+  line="$(TZ=America/Anchorage date '+%Y-%m-%d %H:%M:%S %Z') $*"
+  printf '%s\n' "$line" | tee -a "$LOG"
+}
+
+die() {
+  log "ERROR $*"
+  exit 1
+}
+
+if ! command -v flock >/dev/null; then
+  # Cannot use log yet if we exit before lock; still try.
+  line="$(TZ=America/Anchorage date '+%Y-%m-%d %H:%M:%S %Z') ERROR flock is required"
+  printf '%s\n' "$line" | tee -a "$LOG"
+  exit 1
+fi
+
+exec 9>"$LOCK"
+if ! flock -w 120 9; then
+  log "ERROR could not get the publish lock within 120 seconds"
+  exit 1
+fi
+
+cd "$ROOT"
+mkdir -p "$INBOX"
+
+# Refuse unexpected dirty tracked files. feed.json and audio/ are publish outputs
+# and may be left dirty after a failed commit; publish.py will rebuild them.
+# Inbox is never a tracked publish artifact.
+dirty="$(git status --porcelain --untracked-files=no -- . \
+  ':!feed.json' ':!audio' ':!publish.log' ':!.publish.lock' || true)"
+if [[ -n "$dirty" ]]; then
+  log "ERROR repo has unexpected uncommitted changes; inbox items were left in place"
+  printf '%s\n' "$dirty" | tee -a "$LOG" >&2
+  exit 1
+fi
+
+git fetch origin main || die "git fetch failed; inbox items were left in place"
+
+if ! git merge --ff-only origin/main; then
+  die "local main could not fast-forward to origin/main; inbox items were left in place"
+fi
+
+# If a previous run committed but failed to push, push that first.
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  if ! git push origin main; then
+    log "ERROR unpushed commit could not be pushed; retrying once after rebase"
+    git pull --rebase origin main || die "rebase failed; inbox items were left in place"
+    git push origin main || die "git push failed; inbox items were left in place"
+  fi
+fi
+
+if ! python3 "$ROOT/publish.py"; then
+  status=$?
+  log "ERROR publish.py failed (exit $status); inbox items were left in place"
+  exit "$status"
+fi
+
+# Stage only published artifacts, never inbox, lock, or log.
+git add -A -- feed.json audio
+if [[ -f .nojekyll ]]; then
+  git add -- .nojekyll
+fi
+
+pushed=0
+if git diff --cached --quiet; then
+  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+    git push origin main || die "git push failed; inbox items were left in place"
+    pushed=1
+  fi
+else
+  msg_ids="$(python3 -c 'import json; print(", ".join(i["id"] for i in json.load(open("feed.json"))["items"][:8]))')"
+  git commit -m "Publish Newsy feed: ${msg_ids}"
+  if ! git push origin main; then
+    log "ERROR push failed, rebasing onto origin/main and retrying once"
+    git pull --rebase origin main || die "rebase failed; inbox items were left in place"
+    git push origin main || die "git push failed; inbox items were left in place"
+  fi
+  pushed=1
+fi
+
+# Confirm origin has our HEAD before touching inbox files.
+git fetch origin main || die "post-push fetch failed; inbox items were left in place"
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+  die "origin/main does not have the local commit; inbox items were left in place"
+fi
+
+shopt -s nullglob
+files=("$INBOX"/*.json)
+archived=0
+if ((${#files[@]})); then
+  mkdir -p "$PROCESSED"
+  # Copy first, then remove the originals, so a crash cannot lose the only copy.
+  cp -f "${files[@]}" "$PROCESSED/"
+  rm -f "${files[@]}"
+  archived=${#files[@]}
+fi
+
+head="$(git rev-parse --short HEAD)"
+ids="$(python3 -c 'import json; print(",".join(i["id"] for i in json.load(open("feed.json"))["items"][:8]) or "(none)")')"
+if [ "$pushed" -eq 1 ]; then
+  log "OK published ids=${ids} archived=${archived} head=${head} feed=${FEED_URL}"
+else
+  log "OK nothing new to push ids=${ids} archived=${archived} head=${head} feed=${FEED_URL}"
+fi
+exit 0

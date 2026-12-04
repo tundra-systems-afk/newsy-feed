@@ -1,0 +1,9 @@
+.DS_Store
+.publish.lock
+publish.log
+__pycache__/
+inbox/*.json
+inbox/processed/
+inbox/*.mp3
+inbox/*.m4a
+inbox/*.ogg

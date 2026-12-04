@@ -38,6 +38,7 @@
       margin: 0;
       color: #ece7db;
     }
+    ul { padding-left: 1.2rem; color: #ece7db; }
     a { color: #e8c56b; }
     .empty { color: #b7b0a3; }
   </style>
@@ -104,7 +105,16 @@
           h2.textContent = item.title || "Newsy";
           const t = document.createElement("time");
           t.dateTime = item.time || "";
-          t.textContent = fmtTime(item.time || "");
+          const kind = item.kind ? item.kind + " · " : "";
+          t.textContent = kind + fmtTime(item.time || "");
+          const ul = document.createElement("ul");
+          if (Array.isArray(item.headlines)) {
+            for (const h of item.headlines) {
+              const li = document.createElement("li");
+              li.textContent = h;
+              ul.append(li);
+            }
+          }
           const row = document.createElement("div");
           row.className = "row";
           const btn = document.createElement("button");
@@ -117,7 +127,7 @@
           row.append(btn, audio);
           const pre = document.createElement("pre");
           pre.textContent = item.script || "";
-          art.append(h2, t, row, pre);
+          art.append(h2, t); if (ul.childNodes.length) art.append(ul); art.append(row, pre);
           list.append(art);
         }
       })

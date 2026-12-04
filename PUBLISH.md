@@ -1,76 +1,65 @@
 # How to publish a Newsy briefing
 
-The live feed is:
+Live feed (this is what G's Wire should fetch):
 
 https://tundra-systems-afk.github.io/newsy-feed/feed.json
 
-The human-readable page is:
+Human-readable page:
 
 https://tundra-systems-afk.github.io/newsy-feed/
 
-This repo lives on the box at `/workspace/newsy-feed`. GitHub is already logged in as `tundra-systems-afk`. Publish by committing and pushing; do not use the website.
+The working copy on the box is `/workspace/newsy-feed`. GitHub is already logged in as `tundra-systems-afk`. Do not publish through the website.
 
-## 1. Open the repo
+## 1. Write an inbox file
 
-```bash
-cd /workspace/newsy-feed
-git pull origin main
-```
-
-## 2. Add the new item at the top of `items`
-
-Edit `feed.json`. Required fields for each item: `id`, `title`, `time`, `script`. `audio_url` is optional (`null` if there is no audio file).
-
-Example for a 7 PM Alaska Time briefing on December 3, 2026 (AKST is UTC-9):
+Create `/workspace/newsy-feed/inbox/<id>.json`. The file name must match the `id` field. Example for a 7 PM Alaska Time briefing on December 3, 2026 (AKST is UTC-9):
 
 ```json
 {
-  "version": 1,
-  "updated": "2026-12-03T19:00:00-09:00",
-  "items": [
-    {
-      "id": "2026-12-03-1900",
-      "title": "Newsy · 7 PM",
-      "time": "2026-12-03T19:00:00-09:00",
-      "script": "This is your news update for Thursday, seven p.m. Alaska time. …",
-      "audio_url": null
-    }
-  ]
+  "id": "2026-12-03-1900",
+  "time": "2026-12-03T19:00:00-09:00",
+  "kind": "briefing",
+  "title": "Newsy · 7 PM",
+  "headlines": [
+    "First headline",
+    "Second headline",
+    "Third headline"
+  ],
+  "script": "This is your news update for Thursday, seven p.m. Alaska time. …",
+  "audio_file": null
 }
 ```
 
-Rules:
+Required fields:
 
-- Newest item first.
-- `id` is `YYYY-MM-DD-HHMM` in America/Anchorage time. Afternoon briefings use `1400`, evening briefings use `1900`, or the actual time if it differs.
-- `title` is `Newsy · <time>`, like `Newsy · 2 PM` or `Newsy · 7 PM`.
-- `time` and `updated` are ISO 8601 with the current Alaska offset (`-09:00` in standard time, `-08:00` in daylight time).
-- `script` is the full spoken script, the text Newsy would read aloud.
-- Keep at most 20 items. Drop the oldest from the bottom.
-- Valid JSON only (commas, quotes, and escaped newlines). A quick check: `python3 -m json.tool feed.json >/dev/null`
+| Field | Rule |
+|---|---|
+| `id` | Letters, numbers, dots, underscores, or hyphens. Use `YYYY-MM-DD-HHMM` in America/Anchorage time (`1400` for 2 PM, `1900` for 7 PM). The file must be `inbox/<id>.json`. |
+| `time` | ISO 8601 with a timezone offset (`-09:00` in AKST, `-08:00` in AKDT). |
+| `kind` | `briefing` or `breaking`. |
+| `title` | Non-empty string, e.g. `Newsy · 7 PM`. |
+| `headlines` | Array of exactly three non-empty strings. |
+| `script` | Full spoken script, plain text, non-empty. |
+| `audio_file` | `null`, or an absolute box path to an existing `.mp3`, `.m4a`, or `.ogg` file. |
 
-If you have an audio file, copy it to `audio/<id>.mp3` and set `audio_url` to:
+Do not put tokens or private names in the file. If you have audio, keep the original file where it is; the script copies it into the repo.
 
-`https://tundra-systems-afk.github.io/newsy-feed/audio/<id>.mp3`
-
-## 3. Commit and push
+## 2. Run the publisher
 
 ```bash
-cd /workspace/newsy-feed
-git add feed.json
-# also: git add audio/<id>.mp3   if you added audio
-git commit -m "Add Newsy briefing YYYY-MM-DD HH:MM AKST"
-git push origin main
+/workspace/newsy-feed/publish.sh
 ```
 
-## 4. Confirm it is live
+That is the whole publish step. It validates every `inbox/*.json` file, copies audio to `audio/<id>.<ext>`, sets `audio_url` to the absolute Pages URL (or `null`), rebuilds `feed.json` (newest first, last 20 items, old audio pruned), commits, and pushes. Two runs at once are serialized with `flock`. Running it twice with the same inbox item updates that item in place and will not create duplicates.
 
-Wait about a minute, then:
+On success the script exits 0 and appends a line starting with `OK` to `/workspace/newsy-feed/publish.log`. Inbox files are then moved to `inbox/processed/`.
+
+If anything fails, the script exits non-zero, logs a line starting with `ERROR` to `publish.log`, and leaves the inbox files where they are so you can fix the problem and run it again.
+
+Pages usually updates within a minute. Confirm with:
 
 ```bash
 curl -sS https://tundra-systems-afk.github.io/newsy-feed/feed.json | python3 -m json.tool | head
 ```
 
-The new `id` should be the first item. If it is still the previous briefing, wait another minute and try again. GitHub Pages does not need a separate deploy step after the push.
-
-If `git pull` or `git push` fails, do not force-push and do not rewrite history. Leave the repo as it is and report the error.
+Do not force-push or rewrite git history.
