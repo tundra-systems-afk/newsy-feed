@@ -700,6 +700,9 @@ def stage_punctuation(t: str) -> str:
     # parentheses / brackets -> commas
     t = re.sub(r"\s*[\(\[]\s*", ", ", t)
     t = re.sub(r"\s*[\)\]]\s*", ", ", t)
+    # a short quoted phrase that ends a sentence and follows a word with no punctuation
+    # (Hegseth "false.") would run into the word before it once the quotes are gone
+    t = re.sub(r'([\w' + PH_CLOSE + r'])\s+"([^"]{1,40}[.!?])"', r'\1, "\2"', t)
     # quotes
     t = t.replace('"', "")
     t = re.sub(r"(?<!\w)'|'(?!\w)", "", t)
