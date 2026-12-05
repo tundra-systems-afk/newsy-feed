@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updated": "2026-12-04T23:00:00-09:00",
+  "updated": "2026-12-05T14:00:00-09:00",
   "items": [
+    {
+      "id": "2026-12-05T14-00-00-0900",
+      "time": "2026-12-05T14:00:00-09:00",
+      "kind": "briefing",
+      "title": "Hasan executed; F-16 friendly-fire probe; bitcoin slides on AI encryption fears",
+      "headlines": [
+        "Army executes Fort Hood gunman Nidal Hasan by firing squad",
+        "U.S. officials suspect friendly fire downed F-16 near Iran",
+        "Bitcoin hits lowest level since January 2024 amid AI encryption fears"
+      ],
+      "script": "This is your news update for Saturday, 2 PM Alaska time.\n\nHere are the headlines. The Army has executed Fort Hood gunman Nidal Hasan by firing squad. U.S. officials now suspect friendly fire brought down an American F-16 near Iran. And bitcoin has fallen to its lowest level in almost three years, amid fears over AI and encryption.\n\nOur top story. Nidal Hasan was executed by firing squad at Fort Hood, Texas, on Saturday afternoon. Fox News reports it was the first U.S. military execution since nineteen sixty-one. Hasan killed thirteen people in a two thousand nine shooting at the base. According to SCOTUSblog, the Supreme Court again refused to halt the execution. A federal judge in Kansas and an appeals court also denied last-minute requests.\n\nTurning to the Middle East. The downing of a U.S. F-16 near the Strait of Hormuz is now being investigated as possible friendly fire. Air and Space Forces Magazine and CBS News, citing people familiar with the review, say another American jet may be responsible. CBS reports an Iranian missile has not been ruled out. Reuters reports Iran's military also blamed friendly fire, and the Mehr news agency withdrew its claim that Iran downed the jet. The pilot was rescued and is in good condition.\n\nIn Ukraine, officials say Russian attacks killed at least twelve people overnight and on Saturday. Reuters reports missiles targeted Kyiv and the Kaniv hydroelectric dam on the Dnipro River. The Kyiv Post says traffic over the dam was halted. Ukraine's prime minister called the strike terrorism.\n\nIn Israel, Gadi Eisenkot is expected to tell President Isaac Herzog on Sunday that he can form a government. The Jerusalem Post and Al Jazeera report he may go ahead without the ultra-Orthodox United Torah Judaism party. His fallback is a minority emergency government. His mandate runs out Sunday.\n\nIn business news, U.S. markets are closed for the weekend. On Friday, the Dow fell about point eight percent, to roughly fifty thousand seven hundred sixty. The S and P five hundred dropped about one and a half percent, and the Nasdaq slid more than two percent, according to the Associated Press. Bitcoin then fell below forty-one thousand dollars on Saturday, its lowest since January twenty twenty-four. CNBC reports it has roughly halved in a month, and was last near forty-three thousand.\n\nIn technology, that slide is tied to encryption fears. This week, the National Security Agency warned that advanced AI models could weaken today's cryptography over time. According to TechCrunch, OpenAI and Anthropic now say the weaknesses their researchers found are not an immediate threat. Major tech firms are urging a faster move to post-quantum encryption. Separately, AI coding startup Cognition raised more than three billion dollars at a seventy-eight billion dollar valuation, TechCrunch and Axios report.\n\nIn politics, President Trump has named U.N. Ambassador Mike Waltz as White House press secretary. Fox News and the BBC report Waltz will start on January first. The Associated Press reports Democrats see a looming government funding deadline as leverage to limit the Iran war.\n\nHere in Alaska, back-to-back storms are bringing high winds, snow and rain to Western Alaska and Southeast. A blizzard warning covers St. Lawrence Island until nine Monday morning, with gusts near fifty miles an hour. And Sitka is preparing to host Monday's inauguration of Governor-elect Jonathan Kreiss-Tomkins, a Sitka High School graduate, according to Alaska's News Source.\n\nTo recap our top story: Nidal Hasan has been executed by firing squad for the Fort Hood massacre.\n\nThat's the latest. Your next update is this evening.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-05T14-00-00-0900.mp3",
+      "voice": "af_heart"
+    },
     {
       "id": "2026-12-04T23-00-00-0900",
       "time": "2026-12-04T23:00:00-09:00",
