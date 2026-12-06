@@ -1,7 +1,18 @@
 {
   "version": 1,
-  "updated": "2026-12-06T00:53:59-09:00",
+  "updated": "2026-12-06T12:52:31-09:00",
   "items": [
+    {
+      "id": "2026-12-06T12-52-31-09-00",
+      "time": "2026-12-06T12:52:31-09:00",
+      "kind": "breaking",
+      "title": "Eisenkot says he has formed Israeli government to replace Netanyahu",
+      "headlines": [
+        "Eisenkot says he has formed Israeli government to replace Netanyahu"
+      ],
+      "script": "Breaking news. Israeli opposition leader Gadi Eisenkot says he has formed a new government that would replace Prime Minister Benjamin Netanyahu, Israel's longest-serving leader. Eisenkot informed President Isaac Herzog shortly before a midnight deadline, according to the Associated Press and the Times of Israel. The minority coalition holds forty-seven of the Knesset's one hundred and twenty seats and is counting on Arab-led parties, with nineteen seats, to back it or abstain. The government still needs a confirmation vote in parliament, expected later this week. Netanyahu remains in office until then.",
+      "audio_url": null
+    },
     {
       "id": "2026-12-06T00-53-59-09-00",
       "time": "2026-12-06T00:53:59-09:00",
