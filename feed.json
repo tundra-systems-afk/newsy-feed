@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-05T23:00:00-09:00",
+  "updated": "2026-12-06T00:53:59-09:00",
   "items": [
+    {
+      "id": "2026-12-06T00-53-59-09-00",
+      "time": "2026-12-06T00:53:59-09:00",
+      "kind": "breaking",
+      "title": "Israel says it killed head of Hamas military wing in Gaza strike",
+      "headlines": [
+        "Israel says it killed head of Hamas military wing in Gaza strike"
+      ],
+      "script": "Breaking news. Israel says it has killed the head of Hamas's military wing, Nafez Sabih, in an airstrike on an apartment building in Gaza City early on Sunday. The announcement came in a joint statement from Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz. A relative told Al Jazeera that Sabih was killed, and the Associated Press reports that hospital officials say three people died and nine were wounded. Hamas has not yet commented. More on this story in our next bulletin.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-06T00-53-59-09-00.mp3",
+      "voice": "bm_george"
+    },
     {
       "id": "2026-12-05T23-00-00-0900",
       "time": "2026-12-05T23:00:00-09:00",
