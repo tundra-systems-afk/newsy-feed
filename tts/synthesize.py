@@ -121,7 +121,7 @@ def get_engine() -> Kokoro:
 # ------------------------------------------------------------------ phonemes
 def to_british(ipa: str) -> str:
     """Convert en-US style IPA (lexicon, letter names) to the en-GB espeak set."""
-    return ipa.replace("oʊ", "əʊ").replace("ɚ", "ə").replace("ɑːɹ", "ɑː")
+    return ipa.replace("oʊ", "əʊ").replace("ɚ", "ə").replace("ɑːɹ", "ɑː").replace("ˌɑːt", "ˌɔt")
 
 
 def clean_phonemes(ph: str, engine: Kokoro) -> str:
