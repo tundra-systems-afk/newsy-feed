@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-06T23:00:00-09:00",
+  "updated": "2026-12-07T01:49:25-09:00",
   "items": [
+    {
+      "id": "2026-12-07T01-49-25-09-00",
+      "time": "2026-12-07T01:49:25-09:00",
+      "kind": "breaking",
+      "title": "Taiwan stocks plunge 5% in chip selloff over Nvidia shipment review",
+      "headlines": [
+        "Taiwan stocks plunge 5% in chip selloff over Nvidia shipment review"
+      ],
+      "script": "Breaking news. Taiwan's benchmark stock index has suffered one of its steepest one-day falls on record. The Taiex closed down five point one per cent on Monday, at its low of the day, according to Taiwan's Central News Agency and Agence France-Presse. Chipmaker TSMC, which makes up more than forty per cent of the market, fell more than five per cent. The selloff followed word that Nvidia is re-examining certain shipments of controlled chips through Taiwan for compliance with US export rules, and that Taipei is reviewing tighter export controls on advanced semiconductors. European shares opened lower, led by technology, and US stock futures are down ahead of this week's Federal Reserve decision. More in the next briefing.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-07T01-49-25-09-00.mp3",
+      "voice": "af_heart"
+    },
     {
       "id": "2026-12-06T23-00-00-0900",
       "time": "2026-12-06T23:00:00-09:00",
