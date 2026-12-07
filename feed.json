@@ -1,7 +1,21 @@
 {
   "version": 1,
-  "updated": "2026-12-07T01:49:25-09:00",
+  "updated": "2026-12-07T14:00:00-09:00",
   "items": [
+    {
+      "id": "2026-12-07T14-00-00-0900",
+      "time": "2026-12-07T14:00:00-09:00",
+      "kind": "briefing",
+      "title": "Tesla-SpaceX merger off; Alaska swears in new governor; shutdown talks stall",
+      "headlines": [
+        "Tesla and SpaceX call off merger talks; Tesla shares fall about 10%",
+        "Jonathan Kreiss-Tomkins sworn in as Alaska's 13th governor",
+        "Congress still without a funding deal ahead of Friday shutdown deadline"
+      ],
+      "script": "This is your news update for Monday, two p.m. Alaska time.\n\nThe headlines. Tesla and SpaceX have called off merger talks, and Tesla shares fell about ten per cent. Jonathan Kreiss-Tomkins has been sworn in as Alaska's thirteenth governor. And with a shutdown deadline on Friday, Congress still has no funding deal.\n\nOur top story. Tesla and SpaceX have ended talks on a combination that could have been the largest merger ever. According to the Associated Press and the Washington Post, the two sides could not agree on terms, including price. Tesla disclosed the decision in a securities filing on Monday. Both companies dissolved the special committees that had been weighing the deal.\n\nIn business news, Wall Street fell for a second straight day. The S and P five hundred lost about one per cent. The Dow fell about three hundred and forty points. The Nasdaq slid about one and a half per cent. According to the AP, Nvidia dropped nearly six per cent after delaying its quarterly report. That filing is now due Wednesday. Earlier, Taiwan's main index fell more than five per cent, according to Focus Taiwan and the Taipei Times. That came after Nvidia said it was re-examining some chip shipments through Taiwan for compliance with US export rules. Oil moved lower. Brent crude settled near ninety dollars a barrel, down almost two per cent, according to Dow Jones and Reuters. Investors now turn to the Federal Reserve, which announces its decision Wednesday. Analysts quoted by Investopedia and Morningstar widely expect a quarter-point rate increase.\n\nTurning to the world. Israel's Knesset speaker formally told lawmakers that Gadi Eisenkot has formed a government. A confidence vote must now take place by next Monday, according to the Times of Israel. Hebrew media reported that a swearing-in is not expected before Thursday. Talks with the ultra-Orthodox United Torah Judaism party continue. JNS reports Eisenkot has said he would form a minority government without that party if needed.\n\nIn Washington, the Senate postponed a test vote on a stopgap funding bill on Monday. According to Bloomberg Government, House and Senate Republican leaders remain divided on how to keep agencies open past Friday. Roll Call reports House leaders are weighing a slimmer package that would extend spending into March. Senate leaders want to add the annual defense bill and a five-year farm bill.\n\nAlso in politics, the race to succeed Chuck Schumer as Senate Democratic leader is taking shape. Politico and NBC News describe Senator Brian Schatz of Hawaii as the early front-runner. The New York Post reports Senator Kirsten Gillibrand is weighing a bid. No one has formally announced.\n\nHere in Alaska, Jonathan Kreiss-Tomkins took the oath of office in Sitka just after noon. He is thirty-seven, the youngest governor in state history and the first Democrat elected since nineteen ninety-eight, according to Alaska Public Media and the Juneau Independent. In his address, he said, \"Today we are changing course.\" The Anchorage Daily News reports he named former chief medical officer Anne Zink to a new post as chief of health transformation. Cordelia Kellie will serve as acting adviser on Native and tribal affairs. Zac Johnson was sworn in as lieutenant governor.\n\nAnd in Anchorage, KTUU and the National Weather Service say light freezing rain is possible tonight, with lows in the low twenties. Roads could see a light glaze.\n\nTo recap, Tesla and SpaceX have called off their merger talks, and Tesla shares fell about ten per cent.\n\nThat's the latest. Your next update is this evening.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-07T14-00-00-0900.mp3",
+      "voice": "bm_george"
+    },
     {
       "id": "2026-12-07T01-49-25-09-00",
       "time": "2026-12-07T01:49:25-09:00",
