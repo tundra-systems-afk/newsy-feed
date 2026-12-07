@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-06T14:00:00-09:00",
+  "updated": "2026-12-06T16:53:34-09:00",
   "items": [
+    {
+      "id": "2026-12-06T16-53-34-09-00",
+      "time": "2026-12-06T16:53:34-09:00",
+      "kind": "breaking",
+      "title": "Israel says it killed head of Hamas armed wing in Gaza strike",
+      "headlines": [
+        "Israel says it killed head of Hamas armed wing in Gaza strike"
+      ],
+      "script": "Breaking news. Israel's military says it has killed Nafez Sbeih, the head of Hamas's armed wing, in an overnight air strike on Gaza City. Hamas has confirmed his death, and says three other commanders were also killed in the strike on a residential building. Palestinian health officials say six people died, among them two children, and twelve others were injured. Reuters reports that Sbeih is the fifth head of the group's military wing killed by Israel since October 2023. More in the next briefing.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-06T16-53-34-09-00.mp3",
+      "voice": "af_heart"
+    },
     {
       "id": "2026-12-06T14-00-00-0900",
       "time": "2026-12-06T14:00:00-09:00",
