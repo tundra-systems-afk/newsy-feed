@@ -1,7 +1,19 @@
 {
   "version": 1,
-  "updated": "2026-12-06T19:00:00-09:00",
+  "updated": "2026-12-06T20:47:22-09:00",
   "items": [
+    {
+      "id": "2026-12-06T20-47-22-09-00",
+      "time": "2026-12-06T20:47:22-09:00",
+      "kind": "breaking",
+      "title": "LG Energy Solution halts global battery production after cyberattack",
+      "headlines": [
+        "LG Energy Solution halts global battery production after cyberattack"
+      ],
+      "script": "Breaking news. South Korean battery maker LG Energy Solution says it has suspended production at all of its factories worldwide after a cyberattack on its computer systems. In a regulatory filing, the company said it detected an external attack early on Sunday and shut down its network systems to prevent further damage. It says plants will restart once security checks are complete, but no timeline has been set. LG Energy Solution supplies batteries to automakers including Tesla, General Motors and Hyundai. The Associated Press, Reuters and Yonhap are reporting the shutdown.",
+      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-06T20-47-22-09-00.mp3",
+      "voice": "af_heart"
+    },
     {
       "id": "2026-12-06T19-00-00-0900",
       "time": "2026-12-06T19:00:00-09:00",
