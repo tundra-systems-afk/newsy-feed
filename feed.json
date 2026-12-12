@@ -1,7 +1,20 @@
 {
   "version": 1,
-  "updated": "2026-12-11T14:00:00-09:00",
+  "updated": "2026-12-11T19:00:00-09:00",
   "items": [
+    {
+      "id": "2026-12-11T19-00-00-0900",
+      "time": "2026-12-11T19:00:00-09:00",
+      "kind": "briefing",
+      "title": "Trump says Putin agreed to holiday ceasefires; Congress averts shutdown",
+      "headlines": [
+        "Trump says Putin agreed to two holiday ceasefires with Ukraine",
+        "Congress passes stopgap spending bill, averting a shutdown",
+        "Wall Street steadies as oil prices fall"
+      ],
+      "script": "This is your news update for Friday, seven P.M. Alaska time.\n\nThe headlines. President Trump says Russia has agreed to two holiday ceasefires in Ukraine. Congress has passed a stopgap spending bill, averting a shutdown. And Wall Street steadied as oil prices fell.\n\nStarting with world news. President Trump says Russian President Vladimir Putin agreed to pause fighting from December thirty-first through January second, and again from January sixth through January eighth. According to the Associated Press, Trump also said a prisoner exchange involving thousands of people is set for next week. Putin separately said Trump committed to freeing a Russian journalist arrested in the United States. The AP reports a Ukrainian presidential adviser said Zelenskyy was also speaking with Trump, and that talks on temporary ceasefires continue. CBS News and ABC News report Zelenskyy said he would support the proposal. Kyiv has not confirmed the details of the dates.\n\nAlso, the White House has invited Israel's new Prime Minister Gadi Eisenkot for a first meeting, the AP reports, citing a White House official.\n\nIn business news. Wall Street steadied on Friday after Thursday's sell-off. The S and P five hundred rose about a third of a percent to just over seven thousand sixty-six. The Nasdaq gained about one point one percent. The Dow slipped about three tenths of a percent. The AP says falling oil prices and a pause in the artificial intelligence stock sell-off helped. Reuters also reports the Nasdaq and S and P ended higher. Crude fell about six percent. Broadcom led gainers, rising almost nine percent. Markets are closed for the weekend.\n\nIn technology. Nvidia has unveiled a plan to fight chip smuggling. According to Axios, as relayed by M.I.T. Technology Review, Nvidia will keep ownership of its A.I. systems and track them. Lawmakers from both parties remain alarmed, NBC News reports. Separately, NBC News reports hackers have breached the U.S. military's Cyber Command. Details are limited, and the report is from a single outlet.\n\nIn politics. The House and Senate passed a stopgap spending bill on Friday evening, averting a government shutdown, according to The New York Times. The House has also passed a five-year farm bill, the AP reports, and it now awaits Senate action. The Times says the stopgap includes a Republican-backed provision moving the Copyright Office under the executive branch. Democrats fear it could favor A.I. companies on intellectual property.\n\nHere in Alaska. Alaska's News Source says a winter storm is building across Southcentral through the weekend. Saturday's Special Olympics Polar Plunge at Goose Lake in Anchorage starts at ten A.M. Organizers say about seven hundred people had signed up. The Anchorage Daily News reports the annual Arctic Report Card shows continued warming and more acidic waters off Alaska, and notes it now lacks support from NOAA.\n\nTo recap: Trump says Putin agreed to two holiday ceasefires in Ukraine, which Kyiv is still discussing.\n\nThat's the latest. Your next update is later tonight.",
+      "audio_url": null
+    },
     {
       "id": "2026-12-11T14-00-00-0900",
       "time": "2026-12-11T14:00:00-09:00",
@@ -252,18 +265,6 @@
       ],
       "script": "Breaking news. Israeli opposition leader Gadi Eisenkot says he has formed a new government that would replace Prime Minister Benjamin Netanyahu, Israel's longest-serving leader. Eisenkot informed President Isaac Herzog shortly before a midnight deadline, according to the Associated Press and the Times of Israel. The minority coalition holds forty-seven of the Knesset's one hundred and twenty seats and is counting on Arab-led parties, with nineteen seats, to back it or abstain. The government still needs a confirmation vote in parliament, expected later this week. Netanyahu remains in office until then.",
       "audio_url": null
-    },
-    {
-      "id": "2026-12-06T00-53-59-09-00",
-      "time": "2026-12-06T00:53:59-09:00",
-      "kind": "breaking",
-      "title": "Israel says it killed head of Hamas military wing in Gaza strike",
-      "headlines": [
-        "Israel says it killed head of Hamas military wing in Gaza strike"
-      ],
-      "script": "Breaking news. Israel says it has killed the head of Hamas's military wing, Nafez Sabih, in an airstrike on an apartment building in Gaza City early on Sunday. The announcement came in a joint statement from Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz. A relative told Al Jazeera that Sabih was killed, and the Associated Press reports that hospital officials say three people died and nine were wounded. Hamas has not yet commented. More on this story in our next bulletin.",
-      "audio_url": "https://tundra-systems-afk.github.io/newsy-feed/audio/2026-12-06T00-53-59-09-00.mp3",
-      "voice": "bm_george"
     }
   ]
 }
